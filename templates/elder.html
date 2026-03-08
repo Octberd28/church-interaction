@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>First Elder</title>
+</head>
+<body>
+    <h1>First Elder</h1>
+    <a href="/">Home</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p><strong>{{ message }}</strong></p>
+      {% endfor %}
+    {% endwith %}
+
+    <h2>All Requests</h2>
+
+    {% if requests_list %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>ID</th>
+                <th>Department</th>
+                <th>Category</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for r in requests_list %}
+            <tr>
+                <td>{{ r.request_id }}</td>
+                <td>{{ r.requester }}</td>
+                <td>{{ r.category }}</td>
+                <td>{{ r.title }}</td>
+                <td>{{ r.status }}</td>
+                <td><a href="/review/{{ r.request_id }}">Review</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No requests available.</p>
+    {% endif %}
+</body>
+</html>

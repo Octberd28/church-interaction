@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Request</title>
+</head>
+<body>
+    <h1>Review Request</h1>
+    <a href="/elder">Back to Elder View</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p><strong>{{ message }}</strong></p>
+      {% endfor %}
+    {% endwith %}
+
+    <p><strong>ID:</strong> {{ req.request_id }}</p>
+    <p><strong>Department:</strong> {{ req.requester }}</p>
+    <p><strong>Category:</strong> {{ req.category }}</p>
+    <p><strong>Title:</strong> {{ req.title }}</p>
+    <p><strong>Description:</strong> {{ req.description }}</p>
+    <p><strong>Status:</strong> {{ req.status }}</p>
+
+    <form method="POST">
+        <label>Notes:</label><br>
+        <textarea name="approval_notes" rows="4" cols="50"></textarea>
+        <br><br>
+
+        <button type="submit" name="decision" value="approve">Approve</button>
+        <button type="submit" name="decision" value="reject">Reject</button>
+    </form>
+</body>
+</html>
